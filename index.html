@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PROTOKOL: Future of Work</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root { --magenta: #E20074; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1); }
+        body { 
+            background: #020617; 
+            color: #f8fafc; 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        
+        /* Apple Liquid Glass Effect */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid var(--border);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .accent-text { color: var(--magenta); text-shadow: 0 0 20px rgba(226, 0, 116, 0.5); }
+        .accent-bg { background: var(--magenta); }
+
+        /* Voice Visualizer Animation */
+        .v-bar { width: 4px; background: var(--magenta); border-radius: 10px; animation: pulse 1.2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { height: 10px; opacity: 0.3; } 50% { height: 40px; opacity: 1; } }
+
+        /* Navigation Progress */
+        .nav-glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card { display: none; }
+        .card.active { display: block; animation: appleEntrance 0.8s cubic-bezier(0.15, 1, 0.3, 1); }
+        
+        @keyframes appleEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(30px); filter: blur(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        #bg-glow {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 800px; height: 800px; background: radial-gradient(circle, rgba(226, 0, 116, 0.08) 0%, transparent 70%);
+            filter: blur(100px); z-index: -1; pointer-events: none;
+        }
+
+        .input-liquid {
+            background: rgba(0,0,0,0.4) !important; border: 1px solid var(--border) !important;
+            border-radius: 1.2rem; color: white !important; padding: 1.2rem; transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+        .input-liquid:focus { border-color: var(--magenta) !important; box-shadow: 0 0 25px rgba(226, 0, 116, 0.2); outline: none; }
+
+        .btn-action {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .btn-action:hover { transform: translateY(-3px); background: rgba(255,255,255,0.08); border-color: var(--magenta); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="bg-glow"></div>
+
+    <nav class="p-6 flex justify-center sticky top-0 z-50">
+        <div class="glass-card px-8 py-4 flex items-center gap-8 w-full max-w-xl border-white/5">
+            <span class="font-black text-xl tracking-tighter accent-text italic">AI_PROTOKOL</span>
+            <div class="flex-1 bg-white/5 h-1 rounded-full overflow-hidden">
+                <div id="progressBar" class="accent-bg h-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+            </div>
+            <span id="stepCounter" class="text-[9px] font-bold tracking-[0.3em] opacity-40 uppercase font-mono">INIT</span>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-4xl mx-auto w-full p-6 pb-40">
+        
+        <section id="blok0" class="card active">
+            <div class="glass-card p-20 text-center relative overflow-hidden">
+                <div class="absolute -top-40 -right-40 w-96 h-96 accent-bg blur-[150px] opacity-10"></div>
+                <h1 class="text-7xl font-black mb-8 tracking-tighter leading-[0.9] animate__animated animate__fadeInUp">
+                    Váš čas <br><span class="accent-text italic">vylepšený AI.</span>
+                </h1>
+                <p class="text-white/40 text-xl mb-12 font-light tracking-wide max-w-md mx-auto">
+                    Přestaňte o AI mluvit. Začněte ji ovládat. Interaktivní rozhraní pro váš upgrade.
+                </p>
+                <button onclick="nextStep()" class="accent-bg text-white px-16 py-6 rounded-full font-black text-lg hover:scale-105 transition-all shadow-2xl shadow-pink-900/40 uppercase tracking-[0.2em]">Vstoupit do systému</button>
+            </div>
+        </section>
+
+        <section id="blok1" class="card">
+            <div class="glass-card p-12">
+                <h2 class="text-xs font-bold tracking-[0.5em] text-white/30 uppercase mb-8 italic">01 // Komunikační transformátor</h2>
+                <h3 class="text-4xl font-black mb-4 italic">Chameleon</h3>
+                <p class="text-white/50 text-sm mb-8">Vložte jakýkoliv text (naštvaný mail, report, technický popis) a zvolte protokol:</p>
+                
+                <textarea id="chameleonInput" rows="4" class="input-liquid w-full mb-8 font-light italic" placeholder="Sem vložte text k transformaci..."></textarea>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                    <button onclick="transformText('diplomat')" class="glass-card py-6 btn-action group text-center">
+                        <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🤝</div>
+                        <div class="uppercase text-[10px] font-bold tracking-widest accent-text">Diplomat</div>
+                        <div class="text-[9px] text-white/30 lowercase mt-1 italic italic italic">Zklidnit emoce</div>
+                    </button>
+                    <button onclick="transformText('summary')" class="glass-card py-6 btn-action group text-center">
+                        <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">✂️</div>
+                        <div class="uppercase text-[10px] font-bold tracking-widest accent-text">Stručný šéf</div>
+                        <div class="text-[9px] text-white/30 lowercase mt-1 italic italic">Jen to podstatné</div>
+                    </button>
+                    <button onclick="transformText('human')" class="glass-card py-6 btn-action group text-center">
+                        <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📢</div>
+                        <div class="uppercase text-[10px] font-bold tracking-widest accent-text">Lidština</div>
+                        <div class="text-[9px] text-white/30 lowercase mt-1 italic italic">Vysvětlit laikovi</div>
+                    </button>
+                </div>
+                
+                <div id="chameleonResult" class="min-h-[140px] p-10 bg-black/40 rounded-[2.5rem] border border-white/5 text-pink-100 font-light italic animate__animated hidden text-xl leading-relaxed relative text-center">
+                    <div class="absolute top-5 right-8 text-[9px] uppercase font-bold text-white/20 tracking-widest">Syntéza dokončena:</div>
+                    <div id="chameleonText"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blok2" class="card">
+            <div class="glass-card p-12 border-l-[12px] accent-border">
+                <h2 class="text-xs font-bold tracking-[0.5em] text-white/30 uppercase mb-8 italic">02 // Osobní efektivita</h2>
+                <h3 class="text-4xl font-black mb-6 italic">Drtič nudy</h3>
+                <p class="text-2xl text-white/70 font-light leading-relaxed mb-10">
+                    Každý máme úkol, který nás brzdí. Daně, reklamace, nepříjemné hovory. 
+                    <br><br>
+                    <span class="accent-text font-bold uppercase tracking-widest">Cvičení:</span> <br>
+                    Otevřete ChatGPT a zadejte: <br>
+                    <span class="italic text-white font-medium">"Navrhni mi nejrychlejší cestu, jak vyřešit [VÁŠ ÚKOL], abych nad tím nestrávil víc než 5 minut."</span>
+                </p>
+                <div class="flex flex-wrap gap-4 opacity-40">
+                    <div class="glass-card px-8 py-4 text-[10px] uppercase font-bold tracking-widest italic italic">🛡️ Emoční štít</div>
+                    <div class="glass-card px-8 py-4 text-[10px] uppercase font-bold tracking-widest italic italic">🍳 Kuchař z ničeho</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blok3" class="card">
+            <div class="glass-card p-12">
+                <h2 class="text-xs font-bold tracking-[0.5em] text-white/30 uppercase mb-8 italic">03 // Programování jazykem</h2>
+                <h3 class="text-4xl font-black mb-10 italic">Sendvičový Prompt</h3>
+                <div class="space-y-6">
+                    <input type="text" id="roleInput" placeholder="ROLE: Jsi expert na..." class="input-liquid w-full">
+                    <input type="text" id="taskInput" placeholder="ÚKOL: Udělej toto..." class="input-liquid w-full">
+                    <input type="text" id="styleInput" placeholder="STYL: Formát, tón, délka..." class="input-liquid w-full">
+                </div>
+                <button onclick="generatePrompt()" class="w-full mt-10 py-6 accent-bg rounded-2xl font-black uppercase tracking-[0.4em] shadow-xl shadow-pink-900/40 hover:scale-[1.02] transition-transform">Sestavit kód promptu</button>
+                
+                <div id="promptOutput" class="mt-8 p-10 bg-black/60 rounded-[2.5rem] border border-white/10 hidden animate__animated animate__fadeInUp">
+                    <p id="promptText" class="text-pink-100 italic text-lg mb-8 text-center leading-relaxed"></p>
+                    <button onclick="copyToClipboard()" class="w-full py-4 glass-card text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 italic italic">📋 Kopírovat do schránky</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="blok4" class="card">
+            <div class="glass-card p-12">
+                <h2 class="text-xs font-bold tracking-[0.5em] text-white/30 uppercase mb-8 italic">04 // Multimodální syntéza</h2>
+                <h3 class="text-4xl font-black mb-10 italic">AI Režisér</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <input type="text" id="v_who" placeholder="Postava a styling" class="input-liquid">
+                    <input type="text" id="v_env" placeholder="Prostředí a světlo" class="input-liquid">
+                </div>
+
+                <div class="flex items-center justify-center gap-2 h-24 mb-10 bg-black/30 rounded-3xl border border-white/5 shadow-inner">
+                    <div class="v-bar" style="animation-delay: 0.1s"></div>
+                    <div class="v-bar" style="animation-delay: 0.3s"></div>
+                    <div class="v-bar" style="animation-delay: 0.2s"></div>
+                    <div class="v-bar" style="animation-delay: 0.5s"></div>
+                    <div class="v-bar" style="animation-delay: 0.7s"></div>
+                    <div class="v-bar" style="animation-delay: 0.4s"></div>
+                    <p class="mx-6 text-[10px] uppercase font-bold tracking-[0.4em] text-white/30 italic italic">Analyzuji nápady v místnosti...</p>
+                    <div class="v-bar" style="animation-delay: 0.2s"></div>
+                    <div class="v-bar" style="animation-delay: 0.4s"></div>
+                    <div class="v-bar" style="animation-delay: 0.6s"></div>
+                    <div class="v-bar" style="animation-delay: 0.1s"></div>
+                </div>
+
+                <button onclick="buildVideoPrompt()" class="w-full py-5 glass-card font-bold uppercase tracking-widest text-[10px] italic border-white/10 hover:border-pink-500 transition-colors">Vygenerovat filmové zadání</button>
+                <div id="videoPromptResult" class="mt-6 p-8 bg-white/5 rounded-2xl text-white/40 text-xs font-mono hidden text-center italic border border-white/5"></div>
+            </div>
+        </section>
+
+        <section id="blok5" class="card text-center">
+            <div class="glass-card p-16 animate__animated animate__zoomIn border-b-[15px] border-[#E20074] shadow-[0_0_100px_rgba(226,0,116,0.1)]">
+                <h2 class="text-7xl font-black mb-10 italic tracking-tighter italic">VRÁCENÝ ČAS</h2>
+                
+                <div class="max-w-sm mx-auto mb-12">
+                    <p class="text-xs text-white/40 uppercase font-bold tracking-[0.3em] mb-6 italic">Kolik hodin týdně ti AI ušetří?</p>
+                    <input type="number" id="savedHours" placeholder="0" class="input-liquid text-center text-6xl font-black accent-text w-full" oninput="calculateLife()">
+                </div>
+
+                <div id="lifeResult" class="mb-14 opacity-0 transition-all duration-1000 transform translate-y-4">
+                    <p class="text-white/60 italic text-xl mb-4 italic italic">To znamená, že za rok získáš</p>
+                    <div class="text-7xl font-black accent-text mb-4 tracking-tighter"><span id="daysValue">0</span> DNÍ</div>
+                    <p class="text-white/30 text-[10px] uppercase font-bold tracking-[0.5em] italic">čistého života navíc.</p>
+                </div>
+
+                <button onclick="celebrate()" class="accent-bg text-white px-16 py-6 rounded-full font-black uppercase tracking-[0.4em] hover:scale-110 transition-all shadow-2xl shadow-pink-900/60 italic">Odpálit budoucnost 🚀</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 p-10 flex justify-center z-[100] nav-glass">
+        <div class="max-w-xl w-full flex gap-4">
+            <button onclick="prevStep()" id="prevBtn" class="px-8 py-5 glass-card font-bold text-[10px] uppercase tracking-widest opacity-0 hover:bg-white/10 italic">Zpět</button>
+            <button onclick="nextStep()" id="nextBtn" class="flex-1 py-5 rounded-[2rem] accent-bg font-black uppercase tracking-[0.4em] text-xs shadow-2xl shadow-pink-900/50 hover:brightness-110 transition-all italic">Další protokol</button>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        let currentStep = 0;
+        const steps = ["START", "CHAMELEON", "DELEGACE", "PROMPT", "VIZUÁL", "FINÁLE"];
+
+        function updateUI() {
+            document.querySelectorAll('.card').forEach((c, i) => c.classList.toggle('active', i === currentStep));
+            document.getElementById('progressBar').style.width = `${(currentStep / 5) * 100}%`;
+            document.getElementById('stepCounter').innerText = steps[currentStep];
+            document.getElementById('prevBtn').style.opacity = currentStep === 0 ? "0" : "1";
+            document.getElementById('nextBtn').innerText = currentStep === 5 ? "KONEC SYSTÉMU" : "DALŠÍ PROTOKOL";
+        }
+
+        function nextStep() { if(currentStep < 5) { currentStep++; updateUI(); window.scrollTo({top:0, behavior:'smooth'}); } }
+        function prevStep() { if(currentStep > 0) { currentStep--; updateUI(); window.scrollTo({top:0, behavior:'smooth'}); } }
+
+        function transformText(style) {
+            const input = document.getElementById('chameleonInput').value;
+            const resBox = document.getElementById('chameleonResult');
+            const resText = document.getElementById('chameleonText');
+            
+            if(!input || input.length < 5) { alert("Vložte text k transformaci."); return; }
+
+            let output = "";
+            if(style === 'diplomat') {
+                output = "Děkuji za zprávu. Chápu situaci a mrzí mě případné komplikace. Aktuálně prověřuji možnosti řešení a budu Vás informovat o dalším postupu, abychom vše vyřešili k Vaší spokojenosti.";
+            } else if(style === 'summary') {
+                output = "• Status: Reklamace zamítnuta (mechanické poškození).\n• Akce: Nabídnout placenou opravu.\n• Deadline: Ihned.";
+            } else if(style === 'human') {
+                output = "Hele, jednoduše: Ta věc je rozbitá tak, že to záruka nekryje. Ale neboj, zkusíme najít cestu, jak to opravit, aby tě to nestálo balík.";
+            }
+
+            resBox.classList.remove('hidden', 'animate__fadeIn');
+            resText.innerText = output;
+            setTimeout(() => resBox.classList.add('animate__fadeIn'), 10);
+        }
+
+        function generatePrompt() {
+            const r = document.getElementById('roleInput').value || "...";
+            const t = document.getElementById('taskInput').value || "...";
+            const s = document.getElementById('styleInput').value || "...";
+            document.getElementById('promptText').innerText = `Jako ${r} vypracuj ${t}. Výsledek formátuj takto: ${s}`;
+            document.getElementById('promptOutput').classList.remove('hidden');
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(document.getElementById('promptText').innerText);
+            alert("Prompt zkopírován do systémové schránky.");
+        }
+
+        function buildVideoPrompt() {
+            const res = document.getElementById('videoPromptResult');
+            const who = document.getElementById('v_who').value || "Postava";
+            const env = document.getElementById('v_env').value || "Lokace";
+            res.innerText = `[AI_RENDER_INIT]: Sequence: 4k, 60fps. Subject: ${who}. Setting: ${env}. Lighting: Cinematic volumetric. Status: Ready for Luma/Veo.`;
+            res.classList.remove('hidden');
+        }
+
+        function calculateLife() {
+            const hours = document.getElementById('savedHours').value;
+            const resBox = document.getElementById('lifeResult');
+            if(hours > 0) {
+                const days = Math.round((hours * 52) / 24);
+                document.getElementById('daysValue').innerText = days;
+                resBox.classList.remove('opacity-0', 'translate-y-4');
+                resBox.classList.add('opacity-1', 'translate-y-0');
+            }
+        }
+
+        function celebrate() {
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+            (function frame() {
+              confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#E20074'] });
+              confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffffff'] });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
